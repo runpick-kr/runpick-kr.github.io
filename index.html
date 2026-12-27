@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>런말정산 2026</title>
+<meta name="claude:search" content="올해 달린 거리(km)를 넣으면 우주에서 본 지구에서 출발해 서울에서 그 거리만큼 떨어진 실제 장소로 캐릭터가 달려가는 화면을 보여 주고, 결과 영상을 저장하는 페이지. 검은 배경에 파란 포인트.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d">
+<style>
+@font-face{font-family:Pretendard;font-weight:900;font-display:swap;src:url(fonts/Pretendard-Black.subset.woff2)}
+@font-face{font-family:Pretendard;font-weight:700 800;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2)}
+@font-face{font-family:Pretendard;font-weight:500 600;font-display:swap;src:url(fonts/Pretendard-SemiBold.subset.woff2)}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05070d;color:#f5f5f7;font:600 17px/1.5 Pretendard,"Apple SD Gothic Neo",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#cv{height:100%;aspect-ratio:9/16;max-width:100%;object-fit:cover;display:block;transition:transform .5s}#stage.up canvas{transform:translateY(-9.5%)}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 9vh) 24px calc(env(safe-area-inset-bottom) + 24px);text-align:left}
+section>div{width:100%;max-width:400px}[hidden]{display:none!important}
+h1{font-weight:900;font-size:clamp(56px,19vw,80px);line-height:1.14;letter-spacing:-.02em;margin:0 0 8px}h1 b{color:#1e90ff;font-weight:900}
+p{margin:0;color:#c9ccd4}
+form{margin-top:auto;padding:14px;border-radius:22px;background:rgba(5,8,15,.82)}
+label{display:block;font-weight:700;margin:0 4px 8px}
+.in{display:flex;align-items:baseline;gap:8px;border-bottom:3px solid #1e90ff;margin:0 4px 14px}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:900 56px/1.15 Pretendard,sans-serif;padding:0}input::placeholder{color:#59616f}
+.in span{font-weight:800;font-size:28px}
+button,.btn{appearance:none;border:0;width:100%;min-height:58px;border-radius:29px;background:#1e90ff;color:#fff;font:800 19px/1.2 Pretendard,sans-serif;cursor:pointer;position:relative;overflow:hidden;display:grid;place-items:center;text-decoration:none}
+button:focus-visible,input:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}
+button.s{background:rgba(255,255,255,.14);min-height:50px;font-size:16px}button:disabled{opacity:1;background:#12385f}
+#bar{position:absolute;left:0;top:0;bottom:0;width:0;background:#1e90ff}#save span{position:relative}
+.row{display:flex;gap:10px;margin-top:10px}#err{color:#ffb4a8;min-height:1.5em;margin:4px 4px 0;font-size:15px}
+#home h1,#home h1+p{text-shadow:0 0 14px rgba(4,6,12,.95),0 1px 4px rgba(4,6,12,.9)}#src{font-size:12px;line-height:1.45;color:#98a0ad;margin:2px 4px 0}#done{justify-content:flex-end;pointer-events:none;padding-top:0}#done>div{pointer-events:auto;background:rgba(5,8,15,.9);border-radius:26px;padding:12px}
+#msg{font-size:15px;text-align:center;margin:0 6px 10px}#msg:empty{display:none}
+#load{justify-content:center;background:rgba(5,7,13,.55)}#load div{text-align:center;font-weight:800;font-size:20px}
+#inapp{background:#12385f;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:15px;color:#fff}#inapp a{color:#9fd0ff;font-weight:800}
+</style></head><body>
+<div id="stage"><canvas id="cv" aria-label="연말정산 화면"></canvas></div>
+<section id="home"><div><h1><b>2026</b><br>런말정산</h1><p>올해 뛴 거리만큼 달려가서<br>나는 어떤 동물만큼 뛰었는지 확인해요</p></div>
+<form id="f" style="width:100%;max-width:400px"><div id="inapp" hidden></div><label for="km">2026년에 뛴 거리</label><div class="in"><input id="km" inputmode="decimal" autocomplete="off" placeholder="800" maxlength="7"><span>km</span></div><button>내 런말정산 하기</button><p id="err" role="alert"></p><p id="src">거리는 서울시청 기준 직선거리, 동물은 걷고 뛴 거리를 합친 1년 이동 거리이고 '약'은 추산이에요. 동물 Joly 외 2019(Scientific Reports) 등. 위성사진 Copernicus Sentinel 2025–2026, NASA, NOAA(모두 가공). 높이 Mapzen 지형 자료.</p></form></section>
+<section id="load" hidden><div id="lt">지구를 준비하고 있어요</div></section>
+<section id="done" hidden><div><p id="msg" aria-live="polite"></p><button id="save" disabled><i id="bar"></i><span id="st">내 영상 만드는 중</span></button><div class="row"><button class="s" id="pic">사진 저장</button><button class="s" id="again">다시 보기</button><button class="s" id="other">다른 거리</button></div></div></section>
+<script src="data.js"></script><script src="engine.js"></script><script src="ani.js"></script><script src="show.js"></script><script src="mp4-muxer.min.js"></script><script src="app.js"></script>
+</body></html>
