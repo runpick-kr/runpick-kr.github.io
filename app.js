@@ -6,6 +6,11 @@ const box=(lo,la,w)=>{const h=w*Math.cos(la*Math.PI/180);return[lo-w/2,la-h/2,lo
 let earth,show,raf,base,blob=null,job=0,km=0,dl=null;
 if(window.claude&&claude.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
 const view=id=>{for(const i of['home','load','done'])$(i).hidden=i!==id;$('stage').classList.toggle('up',id==='done');};
+// 결과 화면: 버튼 상자 위 남는 자리에 카드 내용(맨 윗줄~출처 줄)이 모두 들어오게 줄이고 옮긴다
+const fitDone=()=>{if(!$('stage').classList.contains('up')){cv.style.transform='';return;}
+  const h=cv.offsetHeight,w=cv.offsetWidth,ih=Math.max(h,w*16/9),off=(h-ih)/2,a=off+ih*236/1920,b=off+ih*1700/1920,top=8+(parseFloat(getComputedStyle($('home')).getPropertyValue('--st'))||0),room=$('done').firstElementChild.getBoundingClientRect().top-10-top,k=Math.min(1,room/(b-a));
+  cv.style.transform=`translateY(${top+Math.max(0,(room-(b-a)*k)/2)-a*k-cv.offsetTop}px) scale(${k})`;};
+new ResizeObserver(fitDone).observe($('done').firstElementChild);addEventListener('resize',fitDone);new MutationObserver(fitDone).observe($('stage'),{attributes:true,attributeFilter:['class']});
 const fail=m=>{view('home');$('err').textContent=m;};
 async function init(){
   earth=new Earth(ec);

@@ -5,9 +5,9 @@
 @font-face{font-family:Pretendard;font-weight:900;font-display:swap;src:url(fonts/Pretendard-Black.subset.woff2)}
 @font-face{font-family:Pretendard;font-weight:700 800;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2)}
 @font-face{font-family:Pretendard;font-weight:500 600;font-display:swap;src:url(fonts/Pretendard-SemiBold.subset.woff2)}
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05070d;color:#f5f5f7;font:600 17px/1.5 Pretendard,"Apple SD Gothic Neo",sans-serif;overflow:hidden}
+:root{color-scheme:dark}#home{--st:env(safe-area-inset-top)}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05070d;color:#f5f5f7;font:600 17px/1.5 Pretendard,"Apple SD Gothic Neo",sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#cv{height:100%;aspect-ratio:9/16;max-width:100%;object-fit:cover;display:block;transition:transform .5s}#stage.up canvas{transform:translateY(-9.5%)}
+#cv{height:100%;aspect-ratio:9/16;max-width:100%;object-fit:cover;display:block;transition:transform .5s;transform-origin:50% 0}#stage.up canvas{border-radius:22px}
 section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 9vh) 24px calc(env(safe-area-inset-bottom) + 24px);text-align:left}
 section>div{width:100%;max-width:400px}[hidden]{display:none!important}
 h1{font-weight:900;font-size:clamp(56px,19vw,80px);line-height:1.14;letter-spacing:-.02em;margin:0 0 8px}h1 b{color:#1e90ff;font-weight:900}
@@ -32,5 +32,5 @@ button.s{background:rgba(255,255,255,.14);min-height:50px;font-size:16px}button:
 <form id="f" style="width:100%;max-width:400px"><div id="inapp" hidden></div><label for="km">2026년에 뛴 거리</label><div class="in"><input id="km" inputmode="decimal" autocomplete="off" placeholder="800" maxlength="7"><span>km</span></div><button>내 런말정산 하기</button><p id="err" role="alert"></p><p id="src">거리는 서울시청 기준 직선거리, 동물은 걷고 뛴 거리를 합친 1년 이동 거리이고 '약'은 추산이에요. 동물 Joly 외 2019(Scientific Reports) 등. 위성사진 Copernicus Sentinel 2025–2026, NASA, NOAA(모두 가공). 높이 Mapzen 지형 자료.</p></form></section>
 <section id="load" hidden><div id="lt">지구를 준비하고 있어요</div></section>
 <section id="done" hidden><div><p id="msg" aria-live="polite"></p><button id="save" disabled><i id="bar"></i><span id="st">내 영상 만드는 중</span></button><div class="row"><button class="s" id="pic">사진 저장</button><button class="s" id="again">다시 보기</button><button class="s" id="other">다른 거리</button></div></div></section>
-<script src="data.js"></script><script src="engine.js"></script><script src="ani.js"></script><script src="show.js"></script><script src="mp4-muxer.min.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="ani.js"></script><script src="show.js"></script><script src="mp4-muxer.min.js"></script><script src="app.js?v=2"></script>
 </body></html>
